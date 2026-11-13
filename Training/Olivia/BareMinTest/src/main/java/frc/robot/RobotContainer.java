@@ -4,6 +4,8 @@
 
 package frc.robot;
 
+import frc.robot.subsystems.Intaker;
+import frc.robot.commands.Intake;
 import frc.robot.Constants.OperatorConstants;
 import frc.robot.commands.HomeDrivetrainCommand;
 import frc.robot.subsystems.SwerveSubsystem;
@@ -28,6 +30,8 @@ public class RobotContainer {
   // The robot's subsystems and commands are defined here...
   private final SwerveSubsystem drivebase = new SwerveSubsystem();
   private final HomeDrivetrainCommand homeDrivetrainCommand = new HomeDrivetrainCommand(drivebase);
+  private final Intaker intaker = new Intaker();
+  private final Intake intake = new Intake(intaker);
   // private final intakePosition intakePosition1;    // WIP for setting intake position
 
 
@@ -63,7 +67,9 @@ public class RobotContainer {
 
     m_driverController.back().whileTrue(homeDrivetrainCommand);
 
-    m_driverController.a().onTrue(Commands.runOnce(() -> System.out.println("A")));
+    m_driverController.x().onTrue(intake);
+
+    //m_driverController.a().onTrue(Commands.runOnce(() -> System.out.println("A")));
   }
 
 
