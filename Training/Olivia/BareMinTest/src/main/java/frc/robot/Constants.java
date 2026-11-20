@@ -12,6 +12,26 @@ public final class Constants {
     public static final double DEADBAND = 0.05;
   }
 
+
+public final class ShooterConstants {
+
+  public static final double shooterP = 0.1;
+  public static final double shooterV = 0.1;
+  public static final double shooterS = 0.1;
+
+  public static final double maxRPM = 3000;
+  
+}
+
+
+
+
+
+
+
+
+
+
   public static final double MAX_SPEED = Units.feetToMeters(2);
 
   public static final double HOMING_SPEED = 0.15;

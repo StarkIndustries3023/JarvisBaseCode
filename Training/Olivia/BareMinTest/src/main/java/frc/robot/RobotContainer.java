@@ -5,6 +5,8 @@
 package frc.robot;
 
 import frc.robot.subsystems.Intaker;
+import frc.robot.subsystems.Shooter;
+import frc.robot.commands.Shoot;
 import frc.robot.commands.Intake;
 import frc.robot.Constants.OperatorConstants;
 import frc.robot.commands.HomeDrivetrainCommand;
@@ -32,6 +34,8 @@ public class RobotContainer {
   private final HomeDrivetrainCommand homeDrivetrainCommand = new HomeDrivetrainCommand(drivebase);
   private final Intaker intaker = new Intaker();
   private final Intake intake = new Intake(intaker);
+  private final Shooter shooter = new Shooter();
+  private final Shoot shoot = new Shoot(shooter, m_driverController);
   // private final intakePosition intakePosition1;    // WIP for setting intake position
 
 
@@ -40,6 +44,7 @@ public class RobotContainer {
     // Configure the trigger bindings
     configureBindings();
     drivebase.setDefaultCommand(driveFieldOrientedAngularVelocity);
+    shooter.setDefaultCommand(shoot);
   }
 
   SwerveInputStream driveAngularVelocity = SwerveInputStream.of(drivebase.getSwerveDrive(),
@@ -66,6 +71,8 @@ public class RobotContainer {
     m_driverController.start().onTrue(Commands.runOnce(drivebase::zeroGyro));
 
     m_driverController.back().whileTrue(homeDrivetrainCommand);
+
+    m_driverController.b().whileTrue(shoot);
 
     m_driverController.x().onTrue(intake);
 
