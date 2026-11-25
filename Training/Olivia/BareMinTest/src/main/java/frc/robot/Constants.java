@@ -23,6 +23,22 @@ public final class ShooterConstants {
   
 }
 
+public final class IndexerConstants {
+
+  public static final double speed = 0.1;
+
+}
+
+
+public final class IntakeActuatorConstants {
+
+  public static final double retractedAngle = 0.03;
+  public static final double extendedAngle = 0.54;
+
+}
+
+
+
 
 
 

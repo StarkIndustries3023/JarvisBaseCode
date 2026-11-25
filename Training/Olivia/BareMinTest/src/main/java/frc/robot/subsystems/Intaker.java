@@ -9,7 +9,8 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 public class Intaker extends SubsystemBase {
 
     // need to change the deviceId to the indexers since we are professional motor smokers... intakes usual deviceId would be 13
-    SparkMax intakerMotor = new SparkMax(11, MotorType.kBrushless);
+    // fixed now DO NOT TOUCH X it's evil evil evil!!!!
+    SparkMax intakerMotor = new SparkMax(13, MotorType.kBrushless);
     SparkMaxConfig intakerConfig;
 
     public boolean intakeActuatorAngleSafe = true;

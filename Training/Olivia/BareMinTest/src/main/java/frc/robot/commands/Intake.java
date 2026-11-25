@@ -23,7 +23,8 @@ public class Intake extends Command {
             System.out.println("speed 0");
             motorseton = false;
         } else {
-            intaker.setSpeed(-0.67);
+            // would be negative usually but changed for the actuator
+            intaker.setSpeed(0.67);
             System.out.println("speed -.67");
             motorseton = true;
         }

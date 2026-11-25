@@ -4,6 +4,8 @@
 
 package frc.robot;
 
+import frc.robot.commands.Index;
+import frc.robot.subsystems.Indexer;
 import frc.robot.subsystems.Intaker;
 import frc.robot.subsystems.Shooter;
 import frc.robot.commands.Shoot;
@@ -36,6 +38,8 @@ public class RobotContainer {
   private final Intake intake = new Intake(intaker);
   private final Shooter shooter = new Shooter();
   private final Shoot shoot = new Shoot(shooter, m_driverController);
+  private final Indexer indexer = new Indexer();
+  private final Index index = new Index(indexer, m_driverController);
   // private final intakePosition intakePosition1;    // WIP for setting intake position
 
 
@@ -45,6 +49,7 @@ public class RobotContainer {
     configureBindings();
     drivebase.setDefaultCommand(driveFieldOrientedAngularVelocity);
     shooter.setDefaultCommand(shoot);
+    indexer.setDefaultCommand(index);
   }
 
   SwerveInputStream driveAngularVelocity = SwerveInputStream.of(drivebase.getSwerveDrive(),
