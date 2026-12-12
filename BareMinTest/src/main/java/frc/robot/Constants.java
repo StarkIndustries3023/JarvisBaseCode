@@ -20,7 +20,7 @@ public final class Constants {
   
   public static class CAN_ID {
     public static final int INTAKE_ACTUATOR_ID = 11;
-    public static final int IMU_ID = 20;
+    public static final int IMU_ID = 21;
   }
 
   public static class GAINS {
