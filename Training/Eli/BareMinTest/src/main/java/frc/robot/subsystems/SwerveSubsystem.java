@@ -11,7 +11,10 @@ import edu.wpi.first.wpilibj.Filesystem;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
-
+import edu.wpi.first.networktables.BooleanPublisher;
+import edu.wpi.first.networktables.DoublePublisher;
+import edu.wpi.first.networktables.NetworkTable;
+import edu.wpi.first.networktables.NetworkTableInstance;
 import java.io.File;
 import java.util.function.Supplier;
 
@@ -33,6 +36,12 @@ public class SwerveSubsystem extends SubsystemBase {
       new DigitalInput(2),
       new DigitalInput(3)};
 
+  private final NetworkTable drivetrain = NetworkTableInstance.getDefault().getTable("Drivetrain");
+
+  private final DoublePublisher xSpeedPub = drivetrain.getDoubleTopic("XSpeed").publish();
+  private final DoublePublisher ySpeedPub = drivetrain.getDoubleTopic("YSpeed").publish();
+  private final DoublePublisher headingPub =  drivetrain.getDoubleTopic("Heading").publish();
+  private final BooleanPublisher homeStatusPub = drivetrain.getBooleanTopic("Homed Status").publish();
 
     public SwerveSubsystem() {
 
