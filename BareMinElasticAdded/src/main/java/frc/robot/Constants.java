@@ -2,6 +2,25 @@
 // Open Source Software; you can modify and/or share it under the terms of
 // the WPILib BSD license file in the root directory of this project.
 
+/* CAN ID's
+ 0 roborio
+ 1 rev pdp
+ 2 front left krakenx60 drive
+ 3 front right krakenx60 drive
+ 4 back left krakenx60 drive
+ 5 back right krakenx60 drive
+ 6 front left sparkmax neo550 angle
+ 7 front right sparkmax neo550 angle
+ 8 back left sparkmax neo550 angle
+ 9 back right sparkmax neo550 angle
+ 10 left motor on shooter
+ 11 indexer motor neo550 using sparkmax
+ 12 intake actuator
+ 13 intake motor neo550 using sparkmax
+ 15 right motor on shooter
+ 21 swervedrive pigeon2
+
+ */
 package frc.robot;
 import edu.wpi.first.math.util.Units;
 import frc.robot.util.Gains;
