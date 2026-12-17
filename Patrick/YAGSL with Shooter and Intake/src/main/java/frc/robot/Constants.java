@@ -3,20 +3,22 @@
 // the WPILib BSD license file in the root directory of this project.
 
 /* CAN ID's
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
+0 roborio
+1 rev pdp
+2 front left krakenx60 drive
+3 front right krakenx60 drive
+4 back left krakenx60 drive
+5 back right krakenx60 drive
+6 front left sparkmax neo550 angle
+7 front right sparkmax neo550 angle
+8 back left sparkmax neo550 angle
+9 back right sparkmax neo550 angle
+10 left motor on shooter
 11 Indexer motor neo 550 using spark max
-12
+12 intake actuator 
 13 Intake motor neo 550 using spark max
+15 right motor on shooter
+21 swervedrive pigeon2
 
  */
 
