@@ -35,7 +35,7 @@ public class SwerveSubsystem extends SubsystemBase {
       new DigitalInput(1),
       new DigitalInput(2),
       new DigitalInput(3)};
-
+private final boolean[] moduleHomeStatus = new boolean[4];
   private final NetworkTable drivetrain = NetworkTableInstance.getDefault().getTable("Drivetrain");
 
   private final DoublePublisher xSpeedPub = drivetrain.getDoubleTopic("XSpeed").publish();
@@ -63,6 +63,10 @@ public class SwerveSubsystem extends SubsystemBase {
   
     @Override
     public void periodic() {
+      xSpeedPub.set(swerveDrive.getRobotVelocity().vxMetersPerSecond);
+      ySpeedPub.set(swerveDrive.getRobotVelocity().vyMetersPerSecond);
+      headingPub.set(swerveDrive.getOdometryHeading().getDegrees());
+      homeStatusPub.set(allHomedStatus());
     }
   
   
@@ -80,7 +84,12 @@ public class SwerveSubsystem extends SubsystemBase {
     public void driveFieldOriented(ChassisSpeeds velocity) {
       swerveDrive.driveFieldOriented(velocity);
     }
-  
+  public boolean allHomedStatus() {
+    for (boolean homed : moduleHomeStatus) {
+      if (!homed) return false;
+    }
+    return true;
+  }
     /**
      * Field oriented drive command
      * @param velocity Input ChassisSpeeds Supplier
@@ -116,6 +125,10 @@ public class SwerveSubsystem extends SubsystemBase {
   public boolean getMagSensor(int i) {
     return !moduleMagSensors[i].get();
   }
-
-
+   public void setHomeStatus(boolean status, int module){
+    moduleHomeStatus[module] = status;
+   }
+public boolean getModuleHomeStatus(int module){
+  return moduleHomeStatus[module];
+}
 }
